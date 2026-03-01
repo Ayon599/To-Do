@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body{
+            width: 100%;
+            height: 800px;
+            margin: 0 auto;
+        }
+        section{
+            width: 500px;
+            height: 800px;
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            margin: 0 auto;
+
+        }
+        #parent{
+            background-color: aqua;
+            display: flex;
+            flex-direction: column;
+            width: 500px;
+            max-height: 800px;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto;
+            gap: 5px;
+            border-radius: 30px;
+        }
+        span{
+            padding: 10px;
+        }
+        #text_feild{
+            resize: none;
+        }
+        #btn{
+            height: 30px;
+            width:50px ;
+        }
+    </style>
+</head>
+<body>
+    <section>
+        <div id="parent">
+            <span>To-Do</span>
+            <textarea id="text_feild"></textarea><br><br>
+            <button id="btn">Add</button>
+        </div>
+    </section>
+    <script>
+        document.getElementById("btn").addEventListener("click",function(){
+            const box= document.getElementById("text_feild");
+            const store=box.value;
+            console.log(box)
+            const parent=document.getElementById("parent")
+            const newelement=document.createElement("span")
+            newelement.innerText=store
+            parent.appendChild(newelement)
+        })
+    </script>
+</body>
+</html>
